@@ -1124,7 +1124,7 @@
           title = '2027년 1월 중 공지 후 지정된 날에만 예매';
           desc = '출발일이 설 명절 예매 대상 운행기간(<b>2월 5일~9일</b>)에 들어갑니다. 일반 승차권 규칙(출발 2개월 전)이 적용되지 않으며, 2027년 1월 중 코레일이 공지한 날에만 열립니다. 지금 코레일+에서 조회되지 않는 것은 매진이 아니라 <b>아직 판매가 시작되지 않은 것</b>입니다.';
           if (vulnState) {
-            desc += ' 교통약자 사전예매 대상이라면 일반 예매보다 앞선 날(예년 기준 1~2일 먼저, 약 09:00~15:00)에 예매할 수 있어요. 본인 포함 시에만 예매 가능합니다. 전화예매 1544-8545.';
+            desc += ' 교통약자 사전예매 대상이라면 일반 예매보다 앞선 날(예년 기준 2~4일 먼저, 약 09:00~15:00)에 예매할 수 있어요. 본인 포함 시에만 예매 가능합니다. 전화예매 1544-8545.';
           }
           rows = [
             ['출발일', dlabel + ' · ' + dtxt],
@@ -1172,12 +1172,13 @@
           '<ul class="result-list">' + rowsHTML + '</ul>';
       }
 
-      function updateFromInput() {
+      function updateFromInput(syncUrl) {
         var val = travelInput.value;
         var rec = classifyTravel(val, TODAY);
         renderDateResult(rec);
         var btns = document.querySelectorAll('#quick-dates button');
         for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-on', btns[i].getAttribute('data-date') === val);
+        if (syncUrl === false) return;
         try {
           var u = new URL(window.location.href);
           if (val) u.searchParams.set('date', val); else u.searchParams.delete('date');
@@ -1215,7 +1216,7 @@
         if (qv === '1') vulnState = true;
         document.getElementById('vuln-no').setAttribute('aria-pressed', vulnState ? 'false' : 'true');
         document.getElementById('vuln-yes').setAttribute('aria-pressed', vulnState ? 'true' : 'false');
-        updateFromInput();
+        updateFromInput(false);
       })();
 
       /* 03 노선별 예매일 */
